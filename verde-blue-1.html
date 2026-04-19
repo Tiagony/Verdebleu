@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verde & Blue — Pont Brasil-France</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a6b3c;
+    --verde-light: #e8f5ee;
+    --verde-mid: #2d9556;
+    --blue: #1a3a6b;
+    --blue-light: #e8eef5;
+    --blue-mid: #2d5595;
+    --gold: #c9a84c;
+    --cream: #faf8f4;
+    --dark: #1a1a1a;
+    --gray: #6b6b6b;
+    --gray-light: #f0ede8;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26,107,60,0.1);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--dark);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span.v { color: var(--verde); }
+  .nav-logo span.b { color: var(--blue); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none; align-items: center;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--verde); }
+
+  .lang-toggle {
+    display: flex; gap: 0.4rem;
+  }
+
+  .lang-btn {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid transparent;
+    background: none;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+    color: var(--gray);
+  }
+
+  .lang-btn.active {
+    border-color: var(--verde);
+    color: var(--verde);
+    background: var(--verde-light);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 70px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--verde);
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 5rem 4rem 5rem 5rem;
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: -60px; top: 0; bottom: 0;
+    width: 120px;
+    background: var(--verde);
+    clip-path: polygon(0 0, 50% 0, 100% 50%, 50% 100%, 0 100%);
+    z-index: 2;
+  }
+
+  .hero-right {
+    background: var(--blue);
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 5rem 5rem 5rem 6rem;
+    position: relative;
+  }
+
+  .hero-tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.72);
+    max-width: 340px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: all 0.25s;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+    width: fit-content;
+  }
+
+  .hero-left .hero-cta {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .hero-left .hero-cta:hover {
+    background: rgba(255,255,255,0.25);
+  }
+
+  .hero-right .hero-cta {
+    background: var(--gold);
+    color: #fff;
+    border: 1px solid var(--gold);
+  }
+
+  .hero-right .hero-cta:hover {
+    background: #b8942e;
+  }
+
+  .hero-deco {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 10rem;
+    font-weight: 600;
+    opacity: 0.04;
+    color: #fff;
+    bottom: 2rem;
+    right: 2rem;
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -0.04em;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 6rem 5rem;
+  }
+
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--verde);
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: #fff;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--gray);
+    margin-bottom: 1.2rem;
+  }
+
+  .about-text p strong {
+    color: var(--dark);
+    font-weight: 500;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .flag-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+
+  .flag-br {
+    height: 100px;
+    background: linear-gradient(135deg, #009c3b 0%, #00b044 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.15em;
+  }
+
+  .flag-connect {
+    height: 50px;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .flag-fr {
+    height: 100px;
+    background: linear-gradient(135deg, #002395 0%, #0032cc 50%, #ED2939 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.15em;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .stat {
+    display: flex; flex-direction: column; gap: 0.3rem;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--verde);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    background: var(--cream);
+  }
+
+  .services-intro {
+    max-width: 560px;
+    margin-bottom: 4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: #fff;
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .service-card:hover {
+    background: var(--verde-light);
+  }
+
+  .service-card:hover .service-icon-line { background: var(--verde); }
+
+  .service-icon-line {
+    width: 32px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 1.5rem;
+    transition: background 0.3s;
+  }
+
+  .service-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .service-name-fr {
+    font-size: 0.78rem;
+    color: var(--blue-mid);
+    font-style: italic;
+    margin-bottom: 1rem;
+    font-family: var(--font-display);
+  }
+
+  .service-desc {
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--gray);
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .how .section-tag { color: var(--gold); }
+  .how .section-title { color: #fff; }
+  .how .section-title em { color: var(--gold); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 5%;
+    width: 90%;
+    height: 1px;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .step { position: relative; }
+
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.6rem;
+  }
+
+  .step-desc {
+    font-size: 0.87rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* ── TESTIMONIAL ── */
+  .testimonial {
+    background: var(--verde);
+    padding: 5rem;
+    text-align: center;
+  }
+
+  .quote-mark {
+    font-family: var(--font-display);
+    font-size: 6rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.15);
+    line-height: 0.5;
+    margin-bottom: 1.5rem;
+  }
+
+  .quote-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.92);
+    line-height: 1.6;
+    max-width: 720px;
+    margin: 0 auto 2rem;
+  }
+
+  .quote-author {
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: #fff;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info p {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--gray);
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-details {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .contact-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--verde);
+    flex-shrink: 0;
+  }
+
+  .contact-item span {
+    font-size: 0.9rem;
+    color: var(--dark);
+  }
+
+  .contact-item span em {
+    color: var(--gray);
+    font-style: normal;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+  }
+
+  .form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+  .form input,
+  .form textarea,
+  .form select {
+    width: 100%;
+    padding: 0.9rem 1.1rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--dark);
+    background: var(--cream);
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .form input:focus,
+  .form textarea:focus,
+  .form select:focus {
+    border-color: var(--verde);
+  }
+
+  .form textarea { height: 120px; }
+
+  .form-submit {
+    padding: 1rem 2.5rem;
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    align-self: flex-start;
+  }
+
+  .form-submit:hover { background: var(--verde-mid); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 2.5rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .footer-logo span.v { color: #2d9556; }
+  .footer-logo span.b { color: #4d80c9; }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-links {
+    display: flex; gap: 1.5rem;
+  }
+
+  .footer-links a {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: rgba(255,255,255,0.75); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── BILINGUAL ── */
+  [data-fr] { display: none; }
+  body.fr [data-pt] { display: none; }
+  body.fr [data-fr] { display: block; }
+  body.fr span[data-fr] { display: inline; }
+  body.fr span[data-pt] { display: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left::after { display: none; }
+    .hero-left, .hero-right { padding: 4rem 2rem; }
+    section { padding: 4rem 2rem; }
+    .about, .contact { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps::before { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="v">Verde</span> & <span class="b">Blue</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about" data-pt>Sobre</a><a href="#about" data-fr>À propos</a></li>
+    <li><a href="#services" data-pt>Serviços</a><a href="#services" data-fr>Services</a></li>
+    <li><a href="#how" data-pt>Como funciona</a><a href="#how" data-fr>Comment ça marche</a></li>
+    <li><a href="#contact" data-pt>Contato</a><a href="#contact" data-fr>Contact</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('pt')">PT</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag" data-pt>Seu parceiro em Paris</p>
+    <p class="hero-tag" data-fr>Votre partenaire à Paris</p>
+    <h1 class="hero-title" data-pt>Sua empresa<br><em>presente</em><br>na França.</h1>
+    <h1 class="hero-title" data-fr>Votre entreprise<br><em>présente</em><br>en France.</h1>
+    <p class="hero-sub" data-pt>Representação, assessoria e suporte completo para empresas brasileiras que querem crescer no mercado francês — sem precisar abrir uma filial.</p>
+    <p class="hero-sub" data-fr>Représentation, conseil et support complet pour les entreprises brésiliennes qui veulent se développer sur le marché français — sans créer de filiale.</p>
+    <a href="#services" class="hero-cta" data-pt>Ver serviços</a>
+    <a href="#services" class="hero-cta" data-fr>Voir les services</a>
+    <span class="hero-deco">BR</span>
+  </div>
+  <div class="hero-right">
+    <p class="hero-tag" data-pt>Baseado em Paris desde 2024</p>
+    <p class="hero-tag" data-fr>Basé à Paris depuis 2024</p>
+    <h1 class="hero-title" data-pt>A ponte que<br>sua empresa<br><em>precisa.</em></h1>
+    <h1 class="hero-title" data-fr>Le pont dont<br>votre entreprise<br><em>a besoin.</em></h1>
+    <p class="hero-sub" data-pt>Reduza custos, ganhe credibilidade local e acesse o mercado europeu com quem já está aqui — falando os dois idiomas, conhecendo as duas culturas.</p>
+    <p class="hero-sub" data-fr>Réduisez les coûts, gagnez en crédibilité locale et accédez au marché européen avec quelqu'un déjà sur place — parlant les deux langues, connaissant les deux cultures.</p>
+    <a href="#contact" class="hero-cta" data-pt>Falar com a Verde & Blue</a>
+    <a href="#contact" class="hero-cta" data-fr>Parler à Verde & Blue</a>
+    <span class="hero-deco">FR</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <p class="section-tag" data-pt>Sobre a Verde & Blue</p>
+    <p class="section-tag" data-fr>À propos de Verde & Blue</p>
+    <h2 class="section-title" data-pt>Dois países,<br>uma <em>única equipe.</em></h2>
+    <h2 class="section-title" data-fr>Deux pays,<br>une <em>seule équipe.</em></h2>
+    <div data-pt>
+      <p>A <strong>Verde & Blue</strong> nasceu de uma necessidade real: empresas brasileiras cheias de potencial, mas sem ter quem as represente fisicamente na França.</p>
+      <p>Baseados em Paris e com profundo conhecimento do mercado europeu, somos o braço local que sua empresa precisa — cuidando de reuniões, documentação, prospecção e estratégia, enquanto você foca no que faz de melhor no Brasil.</p>
+      <p>Trabalhamos com uma abordagem próxima e personalizada. Você não é um número — você é um parceiro.</p>
+    </div>
+    <div data-fr>
+      <p><strong>Verde & Blue</strong> est né d'un besoin réel : des entreprises brésiliennes pleines de potentiel, mais sans représentation physique en France.</p>
+      <p>Basés à Paris avec une connaissance approfondie du marché européen, nous sommes le bras local dont votre entreprise a besoin — gérant réunions, documents, prospection et stratégie, pendant que vous vous concentrez sur votre cœur de métier au Brésil.</p>
+      <p>Nous travaillons avec une approche proche et personnalisée. Vous n'êtes pas un numéro — vous êtes un partenaire.</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-num">Paris</span>
+        <span class="stat-label" data-pt>Baseados aqui</span>
+        <span class="stat-label" data-fr>Basés ici</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">2</span>
+        <span class="stat-label" data-pt>Idiomas fluentes</span>
+        <span class="stat-label" data-fr>Langues courantes</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">EU</span>
+        <span class="stat-label" data-pt>Acesso ao mercado</span>
+        <span class="stat-label" data-fr>Accès au marché</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="flag-stack">
+      <div class="flag-br">BRASIL</div>
+      <div class="flag-connect" data-pt>VERDE & BLUE — SUA PONTE</div>
+      <div class="flag-connect" data-fr>VERDE & BLUE — VOTRE PONT</div>
+      <div class="flag-fr">FRANCE</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-intro">
+    <p class="section-tag" data-pt>O que oferecemos</p>
+    <p class="section-tag" data-fr>Ce que nous offrons</p>
+    <h2 class="section-title" data-pt>Serviços feitos<br>para <em>quem quer crescer.</em></h2>
+    <h2 class="section-title" data-fr>Des services conçus<br>pour <em>ceux qui veulent grandir.</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon-line"></div>
+      <p class="service-name" data-pt>Presença Local</p>
+      <p class="service-name" data-fr>Présence Locale</p>
+      <p class="service-name-fr" data-pt>Endereço, telefone +33, correspondência</p>
+      <p class="service-name-fr" data-fr>Adresse, téléphone +33, courrier</p>
+      <p class="service-desc" data-pt>Endereço comercial em Paris, número de telefone francês dedicado e recebimento de correspondências. Tudo que sua empresa precisa para ter credibilidade local.</p>
+      <p class="service-desc" data-fr>Adresse commerciale à Paris, numéro de téléphone français dédié et réception du courrier. Tout ce dont votre entreprise a besoin pour avoir une crédibilité locale.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon-line"></div>
+      <p class="service-name" data-pt>Desenvolvimento Comercial</p>
+      <p class="service-name" data-fr>Développement Commercial</p>
+      <p class="service-name-fr" data-pt>Prospecção, reuniões, feiras</p>
+      <p class="service-name-fr" data-fr>Prospection, réunions, salons</p>
+      <p class="service-desc" data-pt>Identificamos distribuidores e parceiros franceses, participamos de reuniões em seu nome e representamos sua marca nas principais feiras europeias.</p>
+      <p class="service-desc" data-fr>Nous identifions les distributeurs et partenaires français, participons aux réunions en votre nom et représentons votre marque dans les principaux salons européens.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon-line"></div>
+      <p class="service-name" data-pt>Suporte Administrativo</p>
+      <p class="service-name" data-fr>Support Administratif</p>
+      <p class="service-name-fr" data-pt>Documentação, contratos, normas EU</p>
+      <p class="service-name-fr" data-fr>Documents, contrats, normes UE</p>
+      <p class="service-desc" data-pt>Tradução e gestão de documentos, apoio para abertura de empresa na França, conformidade com normas europeias (CE, RGPD) e relação com fornecedores locais.</p>
+      <p class="service-desc" data-fr>Traduction et gestion de documents, aide à la création d'entreprise en France, conformité aux normes européennes (CE, RGPD) et relations avec les fournisseurs locaux.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon-line"></div>
+      <p class="service-name" data-pt>Consultoria Estratégica</p>
+      <p class="service-name" data-fr>Conseil Stratégique</p>
+      <p class="service-name-fr" data-pt>Entrada no mercado, retainer mensal</p>
+      <p class="service-name-fr" data-fr>Entrée sur le marché, retainer mensuel</p>
+      <p class="service-desc" data-pt>Estratégia de entrada no mercado francês, adaptação cultural do produto, precificação e posicionamento. Disponível como projeto pontual ou acompanhamento mensal contínuo.</p>
+      <p class="service-desc" data-fr>Stratégie d'entrée sur le marché français, adaptation culturelle du produit, tarification et positionnement. Disponible comme projet ponctuel ou accompagnement mensuel continu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <p class="section-tag" data-pt>Como funciona</p>
+  <p class="section-tag" data-fr>Comment ça marche</p>
+  <h2 class="section-title" data-pt>Simples, rápido<br>e <em>sem surpresas.</em></h2>
+  <h2 class="section-title" data-fr>Simple, rapide<br>et <em>sans surprises.</em></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <p class="step-title" data-pt>Conversa inicial</p>
+      <p class="step-title" data-fr>Conversation initiale</p>
+      <p class="step-desc" data-pt>Entendemos seus objetivos, seu setor e o que você precisa para entrar no mercado francês.</p>
+      <p class="step-desc" data-fr>Nous comprenons vos objectifs, votre secteur et ce dont vous avez besoin pour entrer sur le marché français.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <p class="step-title" data-pt>Proposta personalizada</p>
+      <p class="step-title" data-fr>Proposition personnalisée</p>
+      <p class="step-desc" data-pt>Montamos um pacote de serviços sob medida para o seu momento e orçamento, sem pacotes genéricos.</p>
+      <p class="step-desc" data-fr>Nous préparons un package de services sur mesure pour votre situation et votre budget, sans forfaits génériques.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <p class="step-title" data-pt>Ativação em Paris</p>
+      <p class="step-title" data-fr>Activation à Paris</p>
+      <p class="step-desc" data-pt>Configuramos sua presença local — endereço, telefone, representação — e começamos a trabalhar imediatamente.</p>
+      <p class="step-desc" data-fr>Nous configurons votre présence locale — adresse, téléphone, représentation — et commençons à travailler immédiatement.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <p class="step-title" data-pt>Relatórios e resultados</p>
+      <p class="step-title" data-fr>Rapports et résultats</p>
+      <p class="step-desc" data-pt>Você acompanha tudo de perto com relatórios regulares e acesso direto a nós por WhatsApp e e-mail.</p>
+      <p class="step-desc" data-fr>Vous suivez tout de près grâce à des rapports réguliers et un accès direct via WhatsApp et e-mail.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<div class="testimonial">
+  <div class="quote-mark">"</div>
+  <p class="quote-text" data-pt>Ter a Verde & Blue como nosso representante em Paris foi como ter um escritório local sem os custos de um escritório local. Abrimos parcerias que levaríamos anos para conseguir sozinhos.</p>
+  <p class="quote-text" data-fr>Avoir Verde & Blue comme représentant à Paris, c'était comme avoir un bureau local sans les coûts d'un bureau local. Nous avons ouvert des partenariats qu'il nous aurait fallu des années à obtenir seuls.</p>
+  <p class="quote-author" data-pt>— Empresa cliente · Setor de Alimentação · São Paulo, Brasil</p>
+  <p class="quote-author" data-fr>— Entreprise cliente · Secteur Alimentaire · São Paulo, Brésil</p>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <p class="section-tag" data-pt>Fale conosco</p>
+    <p class="section-tag" data-fr>Contactez-nous</p>
+    <h2 class="section-title" data-pt>Vamos conversar<br>sobre seu <em>projeto.</em></h2>
+    <h2 class="section-title" data-fr>Parlons de<br>votre <em>projet.</em></h2>
+    <p data-pt>Envie uma mensagem e respondemos em até 24 horas. Primeira conversa sempre gratuita e sem compromisso.</p>
+    <p data-fr>Envoyez un message et nous répondrons dans les 24 heures. Premier entretien toujours gratuit et sans engagement.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <span>Paris, Île-de-France, France</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <a href="tel:+33745988798" style="color:inherit;text-decoration:none;">+33 7 45 98 87 98</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <a href="https://wa.me/33745988798" target="_blank" style="color:inherit;text-decoration:none;">
+          WhatsApp: +33 7 45 98 87 98 <em data-pt>(para clientes brasileiros)</em><em data-fr>(pour clients brésiliens)</em>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div>
+    <form class="form" action="https://formspree.io/f/tiagointropedi@gmail.com" method="POST" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <input type="text" placeholder="Nome / Nom" required>
+        <input type="text" placeholder="Empresa / Entreprise">
+      </div>
+      <input type="email" placeholder="E-mail">
+      <input type="tel" placeholder="WhatsApp / Téléphone">
+      <select>
+        <option value="" disabled selected data-pt>Serviço de interesse</option>
+        <option value="" disabled selected data-fr>Service d'intérêt</option>
+        <option data-pt>Presença local em Paris</option>
+        <option data-pt>Desenvolvimento comercial</option>
+        <option data-pt>Suporte administrativo</option>
+        <option data-pt>Consultoria estratégica</option>
+        <option data-pt>Ainda não sei — quero conversar</option>
+        <option data-fr>Présence locale à Paris</option>
+        <option data-fr>Développement commercial</option>
+        <option data-fr>Support administratif</option>
+        <option data-fr>Conseil stratégique</option>
+        <option data-fr>Je ne sais pas encore — je veux discuter</option>
+      </select>
+      <textarea placeholder="Conte um pouco sobre seu projeto / Parlez-nous de votre projet"></textarea>
+      <button type="submit" class="form-submit" data-pt>Enviar mensagem</button>
+      <button type="submit" class="form-submit" data-fr>Envoyer le message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo"><span class="v">Verde</span> & <span class="b">Blue</span></span>
+  <span class="footer-copy" data-pt>© 2024 Verde & Blue · Paris, France</span>
+  <span class="footer-copy" data-fr>© 2024 Verde & Blue · Paris, France</span>
+  <div class="footer-links">
+    <a href="#about" data-pt>Sobre</a>
+    <a href="#about" data-fr>À propos</a>
+    <a href="#services" data-pt>Serviços</a>
+    <a href="#services" data-fr>Services</a>
+    <a href="#contact" data-pt>Contato</a>
+    <a href="#contact" data-fr>Contact</a>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.body.className = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit:not([style*="none"])') || e.target.querySelector('.form-submit');
+    const orig = btn.textContent;
+    btn.textContent = document.body.classList.contains('fr') ? 'Envoyé !' : 'Enviado!';
+    btn.style.background = '#2d9556';
+    setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 3000);
+  }
+
+  // Init PT
+  setLang('pt');
+</script>
+</body>
+</html>
